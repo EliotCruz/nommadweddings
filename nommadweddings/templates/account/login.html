@@ -1,0 +1,35 @@
+{% extends 'account/base.html' %}
+
+{% load i18n %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% load socialaccount %}
+{% load account %}
+
+{% block inner %}
+
+
+		<div class="container">
+      <h3 >Bienvenido</h3>
+      <p class="mb-0">Ingresa tus datos para iniciar sesión</p>
+          {% get_providers as socialaccount_providers %}
+          {% if socialaccount_providers %}
+            <div class="socialaccount_ballot ">
+              <div class="socialaccount_providers">{% include "account/snippets/provider_list.html" with process="login" %}</div>
+            </div>
+            {% include "socialaccount/snippets/login_extra.html" %}
+          {% endif %}
+
+
+
+      <form class="login form-contact" method="post" action="{% url 'account_login' %}">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="text-center">
+          <button type="submit"  class="btn btn-black btn-block">Iniciar</button>
+        </div>
+      </form>
+    </div>
+
+
+{% endblock inner %}

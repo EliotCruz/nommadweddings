@@ -1,0 +1,48 @@
+{% extends "unfold/layouts/base.html" %}
+
+{% block content %}
+<div class="px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Nommad Weddings</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+            <p class="text-sm text-gray-500 font-medium uppercase">Bodas Totales</p>
+            <p class="text-3xl font-bold text-primary-600">{{ total_weddings }}</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+            <p class="text-sm text-gray-500 font-medium uppercase">Pagos Pendientes</p>
+            <p class="text-3xl font-bold text-red-500">{{ pending_payments }}</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+            <p class="text-sm text-gray-500 font-medium uppercase">En Edición</p>
+            <p class="text-3xl font-bold text-amber-500">{{ pending_edits }}</p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-gray-100 bg-gray-50">
+            <h2 class="font-semibold text-gray-700">Próximos Eventos</h2>
+        </div>
+        <table class="w-full text-left">
+            <thead>
+                <tr class="text-xs uppercase text-gray-400 border-b">
+                    <th class="px-6 py-3">Boda</th>
+                    <th class="px-6 py-3">Fecha</th>
+                    <th class="px-6 py-3">Cliente</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for wedding in upcoming_weddings %}
+                <tr class="border-b last:border-0 hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium">{{ wedding.name }}</td>
+                    <td class="px-6 py-4 text-gray-600">{{ wedding.date }}</td>
+                    <td class="px-6 py-4 text-gray-600">{{ wedding.client.get_full_name }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="p-6 text-center text-gray-400">No hay eventos próximos</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

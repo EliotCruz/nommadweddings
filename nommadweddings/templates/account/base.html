@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% load static i18n %}
+{% load static %}
+
+{% block skeleton %}
+  <main class="main-content  mt-0">
+    <section>
+    <div class="hero v-h-full overlay">
+        <div class="img-bg rellax">
+          <img src="{% static 'images/hero-2-min.jpg' %}" alt="Image" class="img-fluid">
+        </div>
+        <div class="container">
+          <div class="row align-items-center v-h-full">
+
+            <div class="col-lg-7 col-xxl-6 mx-auto text-center">
+              <h1 class="heading-2 text-white mb-3" data-aos="fade-up">About Us</h1>
+              <p data-aos="fade-up" data-aos-delay="200" class="text-white lead mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis quis molestiae vitae eligendi at.</p>
+              <p data-aos="fade-up" data-aos-delay="300"><a href="#" class="btn btn-primary-outline white me-4">Get in Touch</a></p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <div class="page-header min-vh-75">
+        <div class="section section-contact m-md-5 px-md-5 mt-5">
+		      <div class="container">
+            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
+              {% block inner %}
+              {% endblock inner %}
+            </div>
+            <div class="col-md-6">
+              <div class="oblique position-absolute top-0 h-100 d-md-block d-none me-n8">
+                <div class="oblique-image bg-cover position-absolute fixed-top ms-auto h-100 z-index-0 ms-n6"
+                     style="background-image:url('{% static 'images/curved6.jpg' %}')"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- -------- START FOOTER 3 w/ COMPANY DESCRIPTION WITH LINKS & SOCIAL ICONS & COPYRIGHT ------- -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-8 mx-auto text-center mt-1">
+          <p class="mb-0 text-secondary">
+            Copyright © <script>
+   document.write(new Date().getFullYear())
+ </script>
+            NommadWeddings
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+{% endblock skeleton %}

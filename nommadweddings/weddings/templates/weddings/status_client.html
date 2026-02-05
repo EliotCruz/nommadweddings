@@ -1,0 +1,142 @@
+
+{% extends 'weddings/layout/page.html' %}
+
+{% load static %}
+
+{% block css_add %}
+<link rel="stylesheet" href="{% static 'css/card-progress.css' %}">
+{% endblock css_add %}
+
+{% block content %}
+
+
+
+
+	<div class="hero v-h-full overlay">
+		<div class="img-bg rellax">
+			<img src="{% static 'images/hero-2-min.jpg' %}" alt="Image" class="img-fluid">
+		</div>
+		<div class="container">
+			<div class="row align-items-center v-h-full">
+
+				<div class="col-lg-7 col-xxl-6 mx-auto text-center">
+					<h1 class="heading-2 text-white mb-3" data-aos="fade-up">About Us</h1>
+					<p data-aos="fade-up" data-aos-delay="200" class="text-white lead mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis quis molestiae vitae eligendi at.</p>
+					<p data-aos="fade-up" data-aos-delay="300"><a href="#" class="btn btn-primary-outline white me-4">Get in Touch</a></p>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+
+
+	<div class="section section-contact m-md-5 px-md-5">
+		<div class="container">
+			<h2 class="text-center">Estatus de tus servicios</h2>
+			<p class="mb-4 text-center" >Las fechas mostradas pueden variar</p>
+      <!-- From Uiverse.io by PriyanshuGupta28 -->
+        <div class="row justify-content-center">
+
+            {% for data in services %}
+              <div class="col-md-4 mb-5">
+                <div class="stepper-box">
+              <h4>{{ data.name }}</h4>
+
+
+                <div class="stepper-step {% if data.status|add:"0" == 1 %} stepper-active
+                    {% elif data.status|add:"0" > 1  %} stepper-completed
+                    {% else %}stepper-pending{% endif %}">
+                  <div class="stepper-circle">
+                    <svg
+                      viewBox="0 0 16 16"
+                      class="bi bi-check-lg"
+                      fill="currentColor"
+                      height="16"
+                      width="16"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="stepper-line"></div>
+                  <div class="stepper-content">
+                    <div class="stepper-title">Pendiente </div>
+                    <div class="stepper-status">{% if data.status|add:"0" == 1 %} In Progress
+                    {% elif data.status|add:"0" > 1  %} Completed
+                    {% else %}Pending{% endif %}</div>
+      {#              <div class="stepper-time">May 28, 10:24 AM</div>#}
+                  </div>
+                </div>
+
+                <div class="stepper-step  {% if data.status|add:"0" == 2 %} stepper-active
+                    {% elif data.status|add:"0" > 2  %} stepper-completed
+                    {% else %}stepper-pending{% endif %}">
+                  <div class="stepper-circle">2</div>
+                  <div class="stepper-line"></div>
+                  <div class="stepper-content">
+                    <div class="stepper-title">En edición</div>
+                    <div class="stepper-status">{% if data.status|add:"0" == 2 %} In Progress
+                    {% elif data.status|add:"0" > 2  %} Completed
+                    {% else %}Pending{% endif %}</div>
+      {#              <div class="stepper-time">May 29, 02:15 PM</div>#}
+                  </div>
+                </div>
+
+                <div class="stepper-step {% if data.status|add:"0" == 3 %} stepper-active
+                    {% elif data.status|add:"0" > 3  %} stepper-completed
+                    {% else %}stepper-pending{% endif %}">
+                  <div class="stepper-circle">3</div>
+                  <div class="stepper-line"></div>
+                  <div class="stepper-content">
+                    <div class="stepper-title">Listo para entrega</div>
+                    <div class="stepper-status">{% if data.status|add:"0" == 3 %} In Progress
+                    {% elif data.status|add:"0" > 3  %} Completed
+                    {% else %}Pending{% endif %}</div>
+      {#              <div class="stepper-time">Estimated: May 30</div>#}
+                  </div>
+                </div>
+
+                <div class="stepper-step {% if data.status|add:"0" == 4 %} stepper-completed
+
+                    {% else %}stepper-pending{% endif %}">
+                  <div class="stepper-circle">4</div>
+                  <div class="stepper-content">
+                    <div class="stepper-title">Entegado</div>
+                    <div class="stepper-status">{% if data.status|add:"0" == 4 %} Completed
+                    {% else %}Pending{% endif %}</div>
+      {#              <div class="stepper-time">Estimated: May 30</div>#}
+                  </div>
+                </div>
+
+                <div class="stepper-controls">
+                  <button class="stepper-button stepper-button-primary">
+                    Next
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      class="bi bi-arrow-right"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              </div>
+            {% endfor %}
+
+        </div>
+		</div>
+	</div>
+
+
+
+{% endblock content %}

@@ -1,0 +1,121 @@
+
+
+{% extends 'weddings/layout/page.html' %}
+
+{% load static %}
+
+{% block content %}
+
+	<div class="hero v-h-full overlay">
+		<div class="img-bg rellax">
+			<img src="{% static 'images/hero-2-min.jpg' %}" alt="Image" class="img-fluid">
+		</div>
+		<div class="container">
+			<div class="row align-items-center v-h-full">
+
+				<div class="col-lg-7 col-xxl-6 mx-auto text-center">
+					<h1 class="heading-2 text-white mb-3" data-aos="fade-up">Services</h1>
+					<p data-aos="fade-up" data-aos-delay="200" class="text-white lead mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis quis molestiae vitae eligendi at.</p>
+					<p data-aos="fade-up" data-aos-delay="300"><a href="#" class="btn btn-primary-outline white me-4">Get in Touch</a></p>
+				</div>
+
+			</div>
+		</div>
+
+	</div>
+
+
+
+
+	<div class="section pb-4">
+		<div class="container">
+    <h2 class="heading-2 text-black mb-3" data-aos="fade-up" style="text-align: center">Pricing Plans</h2>
+			<div class="row align-items-stretch">
+
+        {% for plan in plans %}
+              <div class="col-12">
+                  <h1 class="heading-1s text-black mb-4 mt-5" data-aos="fade-up" style="text-align: center">
+                      {{ plan.plan }}
+                  </h1>
+              </div>
+
+              {# Guardamos el total de elementos para no calcularlo en cada vuelta del loop #}
+              {% with total=plan.data|length %}
+                  {% for data in plan.data %}
+                  <div class="{% if total == 2 %}col-md-6{% else %}col-md-4{% endif %} mb-4 mb-lg-5 text-center"
+                       data-aos="fade-up"
+                       data-aos-delay="{{ forloop.counter0|add:"100" }}">
+
+                    <div class="unit-4" style="text-align: center;">
+                      <div>
+                        <h3>{{ data.name }}</h3>
+                        <hr>
+                        <h1 class="display-5 fw-bold">${{ data.price }} MXN</h1>
+                        <p class="text-muted">{{ data.description }}</p>
+                        <hr>
+                        <div class="text-start d-inline-block"> {% for info in data.packages.all %}
+                            <p class="mb-1"><i class="bi bi-check-circle-fill me-2"></i> {{ info }}</p>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {% endfor %}
+              {% endwith %}
+            {% endfor %}
+			</div>
+		</div>
+	</div>
+
+
+	<div class="section bg-light">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="0">
+					<div class="service grayscale">
+						<div class="service-img">
+							<a href="#"><img src="{% static 'images/img_1.jpg' %}" alt="Image" class="img-fluid"></a>
+						</div>
+						<div class="service-inner">
+							<span></span>
+							<h3>Collaborate</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+							<p class="mb-0"><a href="#" class="more">Learn more</a></p>
+						</div>
+
+					</div>
+				</div>
+				<div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="100">
+					<div class="service grayscale">
+						<div class="service-img">
+							<a href="#"><img src="{% static 'images/img_2.jpg' %}" alt="Image" class="img-fluid"></a>
+						</div>
+						<div class="service-inner">
+							<span></span>
+							<h3>Connect</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+							<p class="mb-0"><a href="#" class="more">Learn more</a></p>
+						</div>
+
+					</div>
+				</div>
+				<div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="200">
+					<div class="service grayscale">
+						<div class="service-img">
+							<a href="#"><img src="{% static 'images/img_3.jpg' %}" alt="Image" class="img-fluid"></a>
+						</div>
+						<div class="service-inner">
+							<span></span>
+							<h3>Grow</h3>
+							<p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+							<p class="mb-0"><a href="#" class="more">Learn more</a></p>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+{% endblock content %}

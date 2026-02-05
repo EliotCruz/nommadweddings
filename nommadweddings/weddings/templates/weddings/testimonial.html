@@ -1,0 +1,55 @@
+
+{% extends 'weddings/layout/page.html' %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% block content %}
+
+
+	<div class="hero v-h-full overlay">
+		<div class="img-bg rellax">
+			<img src="{% static 'images/hero-2-min.jpg' %}" alt="Image" class="img-fluid">
+		</div>
+		<div class="container">
+			<div class="row align-items-center v-h-full">
+
+				<div class="col-lg-7 col-xxl-6 mx-auto text-center">
+					<h1 class="heading-2 text-white mb-3" data-aos="fade-up">Testimonials</h1>
+					<p data-aos="fade-up" data-aos-delay="200" class="text-white lead mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis quis molestiae vitae eligendi at.</p>
+					<p data-aos="fade-up" data-aos-delay="300"><a href="#" class="btn btn-primary-outline white me-4">Get in Touch</a></p>
+				</div>
+
+			</div>
+		</div>
+
+	</div>
+
+
+
+
+  {% if not comentario  %}
+	<div class="section section-contact m-md-5 px-md-5">
+		<div class="container">
+			<h2>Dejar comentario </h2>
+			<p class="mb-4">Ayudanos con tus comentarios</p>
+      <form method="post"
+          action="{{ form_action }}"
+          id="my_form"
+          {% if multipart %}enctype="multipart/form-data"{% endif %}>
+        {% csrf_token %}
+        {% crispy form %}
+      </form>
+		</div>
+	</div>
+  {% else %}
+    <div class="section section-contact m-md-5 px-md-5">
+      <div class="container">
+        <h2>Gracias por tu comentario </h2>
+        <p class="mb-4">Apreciamos que te hayas tomado el tiempo para compartir tu experiencia con nosotros.</p>
+      </div>
+    </div>
+  {% endif %}
+
+
+{% endblock content %}

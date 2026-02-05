@@ -1,0 +1,139 @@
+
+{% extends 'weddings/layout/page.html' %}
+{% load crispy_forms_tags %}
+
+{% load static %}
+
+{% block content %}
+
+
+	<div class="hero v-h-full overlay">
+		<div class="img-bg rellax">
+			<img src="{% static 'images/hero-2-min.jpg' %}" alt="Image" class="img-fluid">
+		</div>
+		<div class="container">
+			<div class="row align-items-center v-h-full">
+
+				<div class="col-lg-7 col-xxl-6 mx-auto text-center">
+					<h1 class="heading-2 text-white mb-3" data-aos="fade-up">Testimonials</h1>
+					<p data-aos="fade-up" data-aos-delay="200" class="text-white lead mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis quis molestiae vitae eligendi at.</p>
+					<p data-aos="fade-up" data-aos-delay="300"><a href="#" class="btn btn-primary-outline white me-4">Get in Touch</a></p>
+				</div>
+
+			</div>
+		</div>
+
+	</div>
+
+
+  {% if not completed  %}
+      <div class="max-w-4xl mx-auto px-4 py-12">
+          <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="container py-5">
+          <div class="row justify-content-center">
+              <div class="col-md-8">
+                  <div class="card shadow-lg border-0">
+
+                      <div class="card-header bg-dark  p-4">
+                          <h2 class="mb-0 font-serif text-white">
+                              {{ wedding_form.schema.title.es }}
+                          </h2>
+                          <p class="mb-0 text-muted small text-white">Complete los detalles para su gran día</p>
+                      </div>
+
+                      <div class="card-body p-4">
+                          <form method="post" class="needs-validation">
+                              {% csrf_token %}
+
+                              {% for question in wedding_form.schema.questions %}
+                              <div class="mb-4 pb-3 border-bottom">
+                                  <label class="form-label fw-bold text-secondary">
+                                      {{ question.label.es }}
+                                      {% if question.required %}<span class="text-danger">*</span>{% endif %}
+                                  </label>
+
+                                  {# --- CAMPO TIPO TEXTO --- #}
+                                  {% if question.type == 'text' %}
+                                  <input type="text"
+                                         name="q_{{ question.id }}"
+                                         value=""
+                                         class="form-control"
+                                         {% if question.required %}required{% endif %}>
+
+                                  {# --- CAMPO TIPO FECHA --- #}
+                                  {% elif question.type == 'date' %}
+                                  <input type="date"
+                                         name="q_{{ question.id }}"
+                                         value="{{ wedding_form.responses }}"
+                                         class="form-control w-auto"
+                                         {% if question.required %}required{% endif %}>
+
+                                  {# --- CAMPO OPCIÓN ÚNICA (RADIO) --- #}
+                                  {% elif question.type == 'single' %}
+                                  <div class="mt-2">
+                                      {% for opt in question.options %}
+                                      <div class="form-check">
+                                          <input class="form-check-input" type="radio"
+                                                 name="q_{{ question.id }}"
+                                                 id="opt_{{ question.id }}_{{ forloop.counter }}"
+                                                 value="{{ opt.val }}"
+                                                 {% if wedding_form.responses == opt.val %}checked{% endif %}
+                                                 {% if question.required %}required{% endif %}>
+                                          <label class="form-check-label" for="opt_{{ question.id }}_{{ forloop.counter }}">
+                                              {{ opt.label.es }}
+                                          </label>
+                                      </div>
+                                      {% endfor %}
+                                  </div>
+
+                                  {# --- CAMPO OPCIÓN MÚLTIPLE (CHECKBOX) --- #}
+                                  {% elif question.type == 'multi' %}
+                                  <div class="mt-2 row">
+                                      {% for opt in question.options %}
+                                      <div class="col-md-6">
+                                          <div class="form-check">
+                                              <input class="form-check-input" type="checkbox"
+                                                     name="q_{{ question.id }}"
+                                                     id="chk_{{ question.id }}_{{ forloop.counter }}"
+                                                     value="{{ opt.val }}"
+                                                     {% if opt.val in wedding_form.responses %}checked{% endif %}>
+                                              <label class="form-check-label" for="chk_{{ question.id }}_{{ forloop.counter }}">
+                                                  {{ opt.label.es }}
+                                              </label>
+                                          </div>
+                                      </div>
+                                      {% endfor %}
+                                  </div>
+                                  {% endif %}
+                              </div>
+                              {% endfor %}
+
+                              <div class="d-flex justify-content-between align-items-center mt-5">
+                                  <a href="{% url 'weddings:status_client' %}" class="text-decoration-none text-muted">
+                                      <i class="bi bi-arrow-left"></i> Volver al panel
+                                  </a>
+                                  <button type="submit" class="btn btn-dark btn-lg px-5 shadow">
+                                      Guardar Información
+                                  </button>
+                              </div>
+                          </form>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+          </div>
+      </div>
+
+
+  {% else %}
+    <div class="section section-contact m-md-5 px-md-5">
+      <div class="container">
+        <h2>Gracias por responder </h2>
+        <p class="mb-4">Apreciamos que te hayas tomado el tiempo en completar el formulario.</p>
+      </div>
+    </div>
+  {% endif %}
+
+
+{% endblock content %}

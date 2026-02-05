@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block skeleton %}
+
+  {% include 'weddings/layout/nav.html' %}
+
+  {% block content %}
+  {% endblock content %}
+
+  {%  include 'weddings/layout/footer.html' %}
+
+{% endblock skeleton %}

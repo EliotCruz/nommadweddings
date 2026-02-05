@@ -1,0 +1,46 @@
+{% load static i18n %}
+
+<nav class="site-nav">
+		<div class="container">
+			<div class="site-navigation">
+				<a href="{% url 'weddings:home' %}" class="logo m-0">Nommadweddings</a>
+
+				<ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end">
+					<li class="{% if request.resolver_match.url_name == '' %}active{% endif %}"><a href="{% url 'weddings:home' %}">Home</a></li>
+
+					<li class="{% if request.resolver_match.url_name == 'services' %}active{% endif %}"><a href="{% url 'weddings:services' %}">Services</a></li>
+					<li class="{% if request.resolver_match.url_name == 'portfolio' %}active{% endif %}"><a href="{% url 'weddings:portfolio' %}">Portfolio</a></li>
+					<li class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"><a href="{% url 'weddings:about' %}">About</a></li>
+					<li class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}"><a href="{% url 'weddings:contact' %}">Contact</a></li>
+          {% if request.user.is_authenticated and not request.user.is_staff %}
+            <li class="has-children">
+                <a href="#">Profile</a>
+                <ul class="dropdown">
+                  <li><a href="{% url 'weddings:status_client' %}">My package</a></li>
+                  <li><a href="{% url 'weddings:weddingform' %}">My wedding</a></li>
+                  <li><a href="{% url 'weddings:testimonial' %}">Testimonial</a></li>
+                  <li class="has-children">
+                    <a href="#">Menu Two</a>
+                    <ul class="dropdown">
+                      <li><a href="#">Sub Menu One</a></li>
+                      <li><a href="#">Sub Menu Two</a></li>
+                      <li><a href="#">Sub Menu Three</a></li>
+                    </ul>
+                  </li>
+                  <li class=""><a href="{% url 'account_logout' %}">SingOut </a></li>
+                </ul>
+              </li>
+          {% endif %}
+          {% if not request.user.is_authenticated %}
+            <li><a href="{% url 'account_login' %}">Profile</a></li>
+          {% endif %}
+
+
+				</ul>
+
+				<a href="#" class="burger ms-auto float-end site-menu-toggle mt-2 js-menu-toggle d-inline-block d-lg-none light" data-toggle="collapse" data-target="#main-navbar">
+					<span></span>
+				</a>
+			</div>
+		</div>
+	</nav>
